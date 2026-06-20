@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昆蟲的偽裝與禦敵：揭秘「多頭」怪蟲的生存智慧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="bubble" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:white;stop-opacity:0.3" /><stop offset="100%" style="stop-color:white;stop-opacity:0" /></radialGradient></defs><circle cx="20" cy="10" r="3" fill="url(%23bubble)" /><circle cx="80" cy="5" r="2" fill="url(%23bubble)" /><circle cx="60" cy="15" r="2.5" fill="url(%23bubble)" /></svg>') repeat;
+            opacity: 0.5;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .nav-menu {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .nav-menu a {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #4facfe;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h2::before {
+            content: '🔬';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            padding: 10px 0;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.1), transparent);
+        }
+        
+        .section h4 {
+            color: #2980b9;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .video-link {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+        }
+        
+        .video-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-link a::before {
+            content: '▶️';
+            margin-right: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e3f2fd;
+            transition: all 0.3s ease;
+        }
+        
+        .experiment-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #f39c12;
+        }
+        
+        .experiment-box h4 {
+            color: #d35400;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .experiment-box h4::before {
+            content: '🧪';
+            margin-right: 10px;
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px solid #8e44ad;
+        }
+        
+        .question-box h4 {
+            color: #6c3483;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-box h4::before {
+            content: '❓';
+            margin-right: 10px;
+        }
+        
+        .answer-box {
+            background: linear-gradient(135deg, #c3ec52 0%, #0ba360 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .answer-box h5 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .answer-box h5::before {
+            content: '✅';
+            margin-right: 10px;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        
+        .quiz-section h3 {
+            color: #c0392b;
+            text-align: center;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .quiz-question {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .quiz-options {
+            margin: 10px 0;
+        }
+        
+        .quiz-options li {
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 5px;
+            list-style: none;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-menu a {
+                display: block;
+                margin: 5px 0;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>昆蟲的偽裝與禦敵</h1>
+            <p class="subtitle">揭秘「多頭」怪蟲的生存智慧</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#video-intro">影片介紹</a>
+            <a href="#content-analysis">內容解說</a>
+            <a href="#biology-knowledge">生物知識</a>
+            <a href="#research-process">探究過程</a>
+            <a href="#experiments">實作過程</a>
+            <a href="#quiz">學習評量</a>
+        </div>
+        
+        <div class="content">
+            <section id="video-intro" class="section">
+                <h2>影片資訊</h2>
+                
+                <div class="highlight">
+                    <strong>製作者：</strong>Takeshi 小剛<br>
+                    <strong>主題：</strong>【生物放大鏡】昆蟲的偽裝與禦敵：揭秘「多頭」怪蟲的生存智慧
+                </div>
+                
+                <div class="video-link">
+                    <a href="https://youtu.be/tDE8bhdD9ww?si=U7gHU0W8UFtUCnK5" target="_blank">
+                        觀看完整影片
+                    </a>
+                </div>
+                
+                <p>本影片介紹了兩種利用蛻皮後的外骨骼進行防禦的昆蟲：一種是會將完整外殼堆疊在尾部形成「加農炮」的金花蟲幼蟲；另一種則是會將歷次蛻下的頭殼堆疊在頭上，形成「頭殼塔」的菓子瘤蛾幼蟲。影片不僅展示了這些昆蟲的奇特行為，更詳細介紹了科學家如何透過設計對照實驗，來驗證這些獨特構造在禦敵、偽裝上的實際功能，是結合生物知識與科學探究歷程的優質科普影片。</p>
+            </section>
+            
+            <section id="content-analysis" class="section">
+                <h2>影片內容解說</h2>
+                
+                <h3>「多頭」昆蟲的秘密</h3>
+                <p>在自然界中，多頭的動物常被視為罕見的畸形突變，總能引起人們的好奇。然而，相較於其他生物，天生就呈現「多頭」外觀的昆蟲更是少之又少。更令人驚訝的是，這些昆蟲的奇特外型並非來自基因突變，而是一種在自然狀態下形成的精巧偽裝。這些額外的「頭」究竟有何作用？昆蟲們又如何在不突變的情況下，演化出如此詭異的防禦機制呢？</p>
+                
+                <h3>以蛻皮外殼打造的「加農炮」：金花蟲的防禦堡壘</h3>
+                <p>故事始於一位居住在哥斯大黎加蒙特維德森林的日本人，他在住家附近發現了一種前所未見的怪蟲。照片中的生物彷彿將多個腦袋黏在一起，高舉著一門「多頭加農炮」，令人嘖嘖稱奇。經過研究，這個外型獨特的生物其實是一種數量稀少的金花蟲幼蟲。</p>
+                
+                <div class="highlight">
+                    <strong>金花蟲的「加農炮」原理：</strong><br>
+                    • 並非真正的頭部，而是蛻皮後留下的外殼<br>
+                    • 不斷堆疊在尾部，形成防禦武器<br>
+                    • 平時覆蓋身體，遇敵時揮舞攻擊<br>
+                    • 化蛹時用作完全覆蓋的保護罩
+                </div>
+                
+                <h3>頭頂頭殼的「獨角獸」：菓子瘤蛾的迷惑戰術</h3>
+                <p>一種被稱為「獨角獸毛蟲」或「瘋狂帽子毛蟲」的生物，正是菓子瘤蛾（Uraba lugens）的幼蟲。從第四次蛻皮開始，牠會將每一次的舊頭殼保留下來，並將它們一個個堆疊黏在自己的新頭上，形成一座高聳的「頭殼塔」。</p>
+                
+                <div class="experiment-box">
+                    <h4>科學家的實驗驗證</h4>
+                    <p>行為生態學家 Petah Low 設計了兩個精巧的實驗來探究頭殼塔的實際功能：</p>
+                    
+                    <strong>實驗一：競技場中的生死鬥</strong>
+                    <ul>
+                        <li>對照組：移除頭殼的毛蟲 → 14秒被制伏</li>
+                        <li>實驗組：保留頭殼的毛蟲 → 存活3-4分鐘</li>
+                        <li>結果：頭殼能有效迷惑天敵，爭取生存時間</li>
+                    </ul>
+                    
+                    <strong>實驗二：野外的生存考驗</strong>
+                    <ul>
+                        <li>600隻毛蟲分三組放置野外8天</li>
+                        <li>純有頭殼組 vs 純無頭殼組：存活率相似</li>
+                        <li>混合組：有頭殼存活數是無頭殼的兩倍</li>
+                        <li>結果：證明頻率依賴型天擇的存在</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="biology-knowledge" class="section">
+                <h2>影片中的生物科學知識</h2>
+                
+                <h3>生物學知識對應表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>章節主題</th>
+                            <th>生物學知識</th>
+                            <th>影片段落</th>
+                            <th>影片內容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>天擇與演化</td>
+                            <td>天擇與適應</td>
+                            <td>00:15-00:29</td>
+                            <td>影片開頭即點出，昆蟲的「多頭」外型並非突變，而是自然狀態下形成的。這說明了此特徵是經過長時間演化，為適應環境、增加生存機率而保留下來的性狀。</td>
+                        </tr>
+                        <tr>
+                            <td>物種演化</td>
+                            <td>共同祖先與親緣關係</td>
+                            <td>01:52-02:01</td>
+                            <td>提到金花蟲與黃金龜甲蟲是近親，牠們的幼蟲都有相似的防禦行為（利用蛻皮或排泄物），這暗示了牠們可能源自共同的祖先。</td>
+                        </tr>
+                        <tr>
+                            <td>昆蟲學</td>
+                            <td>昆蟲的生長與變態</td>
+                            <td>02:26-02:48<br>03:26-03:46<br>04:56-05:12</td>
+                            <td>影片多次提及昆蟲幼蟲需要「蛻皮」才能長大。金花蟲的生命週期包含幼蟲、蛹、成蟲，屬於「完全變態」。</td>
+                        </tr>
+                        <tr>
+                            <td>動物行為</td>
+                            <td>防禦行為(禦敵行為)</td>
+                            <td>01:58-02:19<br>02:48-03:18<br>06:35-07:25</td>
+                            <td>金花蟲幼蟲利用蛻下的外殼作為物理盾牌和威嚇武器；菓子瘤蛾幼蟲則利用頭殼塔進行防禦與迷惑。</td>
+                        </tr>
+                        <tr>
+                            <td>動物行為</td>
+                            <td>偽裝與擬態</td>
+                            <td>07:40-07:59</td>
+                            <td>學者認為菓子瘤蛾的頭殼塔具有「迷惑對手」的功能，讓天敵分不清楚哪個是真正的頭部。</td>
+                        </tr>
+                        <tr>
+                            <td>生態學</td>
+                            <td>捕食與被食</td>
+                            <td>06:00-07:39</td>
+                            <td>實驗一完整呈現了椿象（捕食者）與菓子瘤蛾幼蟲（被食者）之間的互動。</td>
+                        </tr>
+                        <tr>
+                            <td>生態學</td>
+                            <td>族群與群集</td>
+                            <td>08:10-09:11</td>
+                            <td>實驗二探討毛蟲在「群體」中的行為。結果顯示個體的防禦策略效果會受到周遭同種生物組成的影響。</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>進階知識補充</h3>
+                
+                <h4>1. 天擇、適應與演化的權衡 (Trade-off)</h4>
+                <p>影片一再強調，這些昆蟲的奇特結構並非突變，而是「自然正常狀態」，這正是高中生物學「天擇與適應」的核心概念。在充滿天敵的環境中，任何能提高存活率的特徵（無論是形態或行為），都會在天擇的壓力下被保留下來。</p>
+                
+                <div class="highlight">
+                    <strong>演化三要素：</strong><br>
+                    • <strong>變異是基礎：</strong>在金花蟲或菓子瘤蛾的祖先族群中，必然存在著對於蛻下外殼的處理方式的個體差異<br>
+                    • <strong>天擇壓力：</strong>當天敵的捕食壓力增大時，那些偶然保留了外殼並因此成功躲過攻擊的個體，就有更高的機會存活<br>
+                    • <strong>演化的權衡：</strong>沒有任何一種適應是完美的。金花蟲背負著沉重的「加農炮」，必然會消耗更多能量
+                </div>
+                
+                <h4>2. 昆蟲的外骨骼、蛻皮與變態</h4>
+                <p>昆蟲屬於節肢動物門，其身體外部覆蓋著一層堅硬的「外骨骼」，主要成分是幾丁質。</p>
+                
+                <div class="highlight">
+                    <strong>外骨骼的特點：</strong><br>
+                    • <strong>功能：</strong>提供絕佳的保護，並可附著肌肉以利運動<br>
+                    • <strong>限制：</strong>無法隨身體長大，因此昆蟲必須定期蛻皮<br>
+                    • <strong>蛻皮期危險：</strong>新形成的外骨骼尚未硬化，極易受到天敵攻擊<br>
+                    • <strong>完全變態：</strong>卵→幼蟲→蛹→成蟲四個階段，能有效避免親子代的資源競爭
+                </div>
+                
+                <h4>3. 動物行為：防禦策略的多樣性</h4>
+                <p>生物的禦敵方式五花八門，影片中的例子正好展示了幾種不同的策略：</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>防禦策略</th>
+                            <th>金花蟲「加農炮」</th>
+                            <th>菓子瘤蛾「頭殼塔」</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>物理防禦</td>
+                            <td>✓ 直接的物理屏障</td>
+                            <td>✓ 阻擋攻擊</td>
+                        </tr>
+                        <tr>
+                            <td>威嚇行為</td>
+                            <td>✓ 高舉並揮舞</td>
+                            <td>✓ 增加體型</td>
+                        </tr>
+                        <tr>
+                            <td>偽裝迷惑</td>
+                            <td>△ 怪異外型</td>
+                            <td>✓ 真假頭部混淆</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h4>4. 族群生態學：頻率依賴型天擇</h4>
+                <p>這是影片實驗二所揭示的最重要、也最進階的生態學概念。</p>
+                
+                <div class="experiment-box">
+                    <h4>頻率依賴型天擇的機制</h4>
+                    <p><strong>定義：</strong>當一個性狀的適應度會受到它在族群中的頻率所影響時，就稱為「頻率依賴型天擇」。</p>
+                    
+                    <p><strong>負頻率依賴型天擇：</strong>「稀有的性狀較有利」。在混合族群中，「有頭殼」是相對稀有的特徵，捕食者可能會因為不熟悉，或已習慣攻擊較常見的「無頭殼」毛蟲，因此會優先攻擊無頭殼的個體。</p>
+                    
+                    <p><strong>生態意義：</strong>這個機制是維持物種內遺傳多樣性的重要力量，能防止任何單一基因型完全佔據族群。</p>
+                </div>
+            </section>
+            
+            <section id="research-process" class="section">
+                <h2>影片中的生物探究過程</h2>
+                
+                <h3>生物探究的步驟</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>探究階段</th>
+                            <th>影片段落</th>
+                            <th>影片內容</th>
+                            <th>探究說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3"><strong>1. 發現問題</strong><br>基於好奇，觀察生活周遭和外在世界的現象</td>
+                            <td>00:44-01:12</td>
+                            <td>日本人與影片作者在哥斯大黎加森林發現外型奇特的金花蟲幼蟲</td>
+                            <td>基於對自然現象的好奇心，察覺到特殊、可探究的對象</td>
+                        </tr>
+                        <tr>
+                            <td>01:12-01:34</td>
+                            <td>作者開始研究此生物，發現中文資料稀少，但在日文及歐美地區有少量研究</td>
+                            <td>為了釐清觀察到的現象，主動查找現有文獻與資料</td>
+                        </tr>
+                        <tr>
+                            <td>05:33-05:48</td>
+                            <td>學者們想知道菓子瘤蛾幼蟲頭上那疊頭殼的「實際用途是什麼」</td>
+                            <td>將觀察到的現象轉化為一個清晰、可透過實驗驗證的科學問題</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>2. 規劃與研究</strong><br>運用科學思考，規劃合適的實驗方法</td>
+                            <td>05:48-06:04</td>
+                            <td>行為生態學家 Petah Low 設計了兩個實驗來找出頭殼盾牌的用途</td>
+                            <td>根據提出的問題，規劃具體的實驗流程與方法</td>
+                        </tr>
+                        <tr>
+                            <td>05:54-06:04<br>08:22-08:33</td>
+                            <td>實驗一：準備「有頭殼」與「無頭殼」的毛蟲。實驗二：分為三組進行對照</td>
+                            <td>透過設置對照組，確保實驗結果的可靠性</td>
+                        </tr>
+                        <tr>
+                            <td>06:05-07:18<br>08:33-08:41</td>
+                            <td>將天敵椿象放入培養皿，觀察並記錄攻擊行為與毛蟲的存活時間</td>
+                            <td>按照規劃的步驟執行實驗，客觀記錄數據</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>3. 論證與建模</strong><br>將資料進行分析、詮釋</td>
+                            <td>07:26-07:39<br>08:41-08:57</td>
+                            <td>比較數據，有頭殼的毛蟲存活了3-4分鐘，遠超過無頭殼的14秒</td>
+                            <td>將蒐集到的原始數據進行整理與比較，找出規律性與差異</td>
+                        </tr>
+                        <tr>
+                            <td>07:40-07:59<br>08:58-09:19</td>
+                            <td>實驗結論：頭殼具有防禦、攻擊與迷惑對手的功能</td>
+                            <td>根據數據分析的結果，提出可信的科學主張</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="question-box">
+                    <h4>探究過程討論問題</h4>
+                    <p><strong>1. 發現問題：</strong>影片中提出了「為什麼會有『多頭』昆蟲？這些頭有什麼功能？」的探究問題。你認為這是一個值得探究的好問題嗎？</p>
+                    
+                    <div class="answer-box">
+                        <h5>參考解答</h5>
+                        <p><strong>是否為好問題：</strong>是，這是一個很好的探究問題。理由如下：</p>
+                        <ul>
+                            <li><strong>源於觀察：</strong>問題來自對自然界奇特現象的直接觀察</li>
+                            <li><strong>可驗證性：</strong>問題中的「功能」是可以透過設計實驗來進行測試與驗證的</li>
+                            <li><strong>具探索價值：</strong>解答這個問題有助於我們理解生物的演化、適應與行為策略</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>2. 規劃研究：</strong>如果是你，你會如何設計實驗來驗證「頭殼盾牌」的功能？</p>
+                    
+                    <div class="answer-box">
+                        <h5>其他實驗設計建議</h5>
+                        <p><strong>實驗設計一：改變天敵種類</strong></p>
+                        <ul>
+                            <li>方法：除了椿象，另外引入視覺型捕食者（如螳螂或鳥類）</li>
+                            <li>觀察角度：探討一種防禦機制是否具有廣效性</li>
+                        </ul>
+                        
+                        <p><strong>實驗設計二：量化頭殼塔的物理強度</strong></p>
+                        <ul>
+                            <li>方法：設計微小的壓力感測器，測量刺穿頭殼塔與刺穿毛蟲本體各需要多大的力量</li>
+                            <li>觀察角度：從物理學角度，將「防禦力」數據化</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="experiments" class="section">
+                <h2>影片中的生物實作過程</h2>
+                
+                <h3>生物實作的步驟</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>實作階段</th>
+                            <th>影片段落</th>
+                            <th>影片內容</th>
+                            <th>實作說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. 觀察</strong></td>
+                            <td>06:05-07:18<br>08:33-08:41</td>
+                            <td>在實驗室與野外環境中，直接用肉眼觀察椿象的攻擊行為、毛蟲的防禦反應</td>
+                            <td>運用感官直接獲取關於自然現象的第一手資訊</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. 測量</strong></td>
+                            <td>06:25-06:28<br>07:29-07:35<br>08:37-08:57</td>
+                            <td>用計時工具測量毛蟲被天敵制伏所需的時間；點算8天後各組別剩餘的毛蟲數量</td>
+                            <td>將觀察到的現象進行「量化」，獲取客觀的數據</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. 資料蒐集與分析</strong></td>
+                            <td>07:26-07:39<br>08:41-09:11</td>
+                            <td>將兩組的存活時間數據進行比較；計算存活率，特別是混合組中兩類毛蟲的數量差異</td>
+                            <td>有系統地記錄數據，並透過比較、計算等方式進行整理與初步分析</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. 歸納與解釋</strong></td>
+                            <td>07:40-07:59<br>08:58-09:11</td>
+                            <td>歸納：有頭殼的毛蟲存活時間較長、存活率較高。解釋：推論原因為頭殼提供了物理防禦與迷惑作用</td>
+                            <td>從分析後的數據中找出共通的模式，並根據既有的科學知識，對此模式提出合理的因果說明</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. 論證與作結論</strong></td>
+                            <td>09:12-09:19</td>
+                            <td>「以上這兩個實驗可以說是更加明確的證明，頭殼盾牌不是裝飾用，而是有實際功能能保命的盾牌。」</td>
+                            <td>整合所有實驗的證據，提出一個強而有力的主張來回應最初的探究問題</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="question-box">
+                    <h4>實作過程討論</h4>
+                    <p><strong>觀察困難與解決方法：</strong></p>
+                    
+                    <div class="answer-box">
+                        <h5>可能困難</h5>
+                        <ul>
+                            <li><strong>速度問題：</strong>攻擊或防禦的瞬間動作太快，肉眼難以捕捉細節</li>
+                            <li><strong>遮蔽問題：</strong>生物可能會躲藏在葉片背面或縫隙中</li>
+                            <li><strong>干擾問題：</strong>觀察者自身的接近或光線變化，可能會干擾生物的自然行為</li>
+                        </ul>
+                        
+                        <h5>克服方法</h5>
+                        <ul>
+                            <li><strong>使用高速攝影機：</strong>錄下互動過程後，再以慢動作重播分析</li>
+                            <li><strong>設計半開放式的觀察環境：</strong>使用透明的觀察箱</li>
+                            <li><strong>多人輪流觀察與記錄：</strong>減少單一觀察者的疲勞</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>實驗數據的客觀性</h3>
+                <div class="experiment-box">
+                    <h4>科學研究的誠實原則</h4>
+                    <p><strong>「剪輯」的影響：</strong>可能會嚴重影響客觀性。如果只挑選支持自己假說的片段，會導致結論出現偏誤。</p>
+                    
+                    <p><strong>誠實呈現數據的方法：</strong></p>
+                    <ul>
+                        <li><strong>提供原始數據：</strong>在學術論文中提供所有實驗的原始數據供他人檢驗</li>
+                        <li><strong>呈現統計結果：</strong>呈現所有重複實驗的統計平均值、標準差等數據</li>
+                        <li><strong>說明數據篩選標準：</strong>明確說明篩選的標準與理由</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="quiz" class="section">
+                <h2>影片學習評量測驗</h2>
+                
+                <div class="quiz-section">
+                    <h3>一、單選題（每題5分，共15分）</h3>
+                    
+                    <div class="quiz-question">
+                        <p><strong>1. 關於影片中提到的金花蟲幼蟲，下列敘述何者正確？</strong></p>
+                        <div class="quiz-options">
+                            <li>(A) 牠頭上的「多頭加農炮」是基因突變造成的畸形結構。</li>
+                            <li>(B) 牠會將蛻下的舊皮堆疊在頭部，形成禦敵的武器。</li>
+                            <li>(C) 牠的防禦武器主要是由無法消化的食物殘渣構成。</li>
+                            <li><strong>(D) 牠利用堆疊在尾部的舊外殼來防禦及威嚇天敵。✓</strong></li>
+                            <li>(E) 牠在化蛹時會將「加農炮」拋棄，以減輕重量。</li>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>2. 根據影片中 Petah Low 的實驗一，可以推斷出菓子瘤蛾幼蟲的「頭殼盾牌」最主要的功能為何？</strong></p>
+                        <div class="quiz-options">
+                            <li>(A) 吸引異性，有助於繁衍後代。</li>
+                            <li><strong>(B) 作為物理屏障並迷惑捕食者，延長存活時間。✓</strong></li>
+                            <li>(C) 儲存養分，在食物短缺時提供能量。</li>
+                            <li>(D) 幫助固定在葉片上，避免被風吹落。</li>
+                            <li>(E) 用於同類之間的打鬥，爭奪地盤。</li>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>3. Petah Low 的實驗二結果顯示，在「全有頭殼」和「全無頭殼」的組別中，毛蟲的存活率並無顯著差異，但在「混合組」中，有頭殼的個體存活率顯著較高。這個現象最能用下列哪個生態學或演化學概念來解釋？</strong></p>
+                        <div class="quiz-options">
+                            <li>(A) 天擇說，因為有頭殼的個體是絕對的生存優勢者。</li>
+                            <li>(B) 用進廢退說，因為毛蟲在野外經常使用頭殼，所以此構造變得更發達。</li>
+                            <li>(C) 互利共生，因為有頭殼和無頭殼的個體會互相保護。</li>
+                            <li><strong>(D) 頻率依賴型天擇，因為當族群中同時存在兩種型態時，捕食者傾向攻擊較普遍或較易得手的獵物。✓</strong></li>
+                            <li>(E) 基因漂變，因為在野外環境中，存活下來的個體是隨機的。</li>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-section">
+                    <h3>二、多選題（每題5分，共15分）</h3>
+                    
+                    <div class="quiz-question">
+                        <p><strong>4. 根據影片內容，下列哪些是金花蟲幼蟲與菓子瘤蛾幼蟲的共同特徵？（應選2項）</strong></p>
+                        <div class="quiz-options">
+                            <li>(A) 都會將蛻下的外殼堆疊在尾部。</li>
+                            <li><strong>(B) 防禦武器都是由蛻下的外骨骼構成。✓</strong></li>
+                            <li><strong>(C) 都是完全變態的昆蟲。✓</strong></li>
+                            <li>(D) 都會利用排泄物來禦敵。</li>
+                            <li>(E) 牠們的成蟲外型幾乎一模一樣。</li>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>5. 關於 Petah Low 為了研究菓子瘤蛾幼蟲頭殼功能所設計的兩個實驗，下列哪些敘述是正確的？（應選3項）</strong></p>
+                        <div class="quiz-options">
+                            <li><strong>(A) 實驗一的目的是比較在受控制的環境下，頭殼對個體存活的直接影響。✓</strong></li>
+                            <li><strong>(B) 實驗二的目的是探討在更接近自然的環境中，頭殼在群體中的防禦效益。✓</strong></li>
+                            <li>(C) 這兩個實驗都沒有設計對照組，因此結論可信度不高。</li>
+                            <li><strong>(D) 實驗一的應變變因是毛蟲的存活時間。✓</strong></li>
+                            <li>(E) 實驗二的結果證明了頭殼盾牌在任何情況下都能提供絕對的生存優勢。</li>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-section">
+                    <h3>三、閱讀測驗題組（共20分）</h3>
+                    
+                    <div class="experiment-box">
+                        <h4>菓子瘤蛾幼蟲野外存活實驗數據</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>組別</th>
+                                    <th>族群情境</th>
+                                    <th>初始數量</th>
+                                    <th>8天後存活數量</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>第一組</td>
+                                    <td>全部為無頭殼個體</td>
+                                    <td>200</td>
+                                    <td>32</td>
+                                </tr>
+                                <tr>
+                                    <td>第二組</td>
+                                    <td>全部為有頭殼個體</td>
+                                    <td>200</td>
+                                    <td>34</td>
+                                </tr>
+                                <tr>
+                                    <td>第三組</td>
+                                    <td>有頭殼與無頭殼個體各半</td>
+                                    <td>200 (100有, 100無)</td>
+                                    <td>48 (32有, 16無)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>7. 根據實驗一的結果，下列哪個選項最能描述「頭殼塔」在毛蟲被椿象攻擊時所扮演的角色？</strong></p>
+                        <div class="quiz-options">
+                            <li>(A) 化學武器：分泌有毒物質嚇阻椿象。</li>
+                            <li><strong>(B) 物理盾牌與假目標：阻擋攻擊並分散椿象的注意力。✓</strong></li>
+                            <li>(C) 體溫調節器：幫助毛蟲在打鬥時維持體力。</li>
+                            <li>(D) 偽裝工具：讓毛蟲看起來像一根枯枝，使椿象無法辨識。</li>
+                            <li>(E) 求偶信號：展現個體的健康狀況以吸引配偶。</li>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>8. 綜合分析表中的實驗數據，可以得出下列哪些合理的推論？（應選3項）</strong></p>
+                        <div class="quiz-options">
+                            <li><strong>(A) 不論有無頭殼，毛蟲在野外的整體存活率皆不高，顯示天敵壓力普遍存在。✓</strong></li>
+                            <li><strong>(B) 比較第一組與第二組，顯示在單一形態的族群中，頭殼塔並未提供顯著的生存優勢。✓</strong></li>
+                            <li>(C) 第三組的數據顯示，有無頭殼的個體混居時，會引發更激烈的天敵攻擊，導致總存活率下降。</li>
+                            <li><strong>(D) 在第三組中，有頭殼個體的存活率（32/100）是無頭殼個體（16/100）的兩倍，顯示此性狀在特定社群環境下具有相對優勢。✓</strong></li>
+                            <li>(E) 此實驗證明，擁有頭殼塔是菓子瘤蛾幼蟲在任何環境下生存的唯一關鍵。</li>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-box">
+                    <h4>9. 設計題：頭殼塔顏色漸層的潛在功能探究實驗</h4>
+                    <p>文末提到，科學家觀察到頭殼塔的顏色會隨時間呈現由淺至深的漸層。請針對「頭殼塔顏色漸層的潛在功能」這個現象，設計一個可行的探究實驗。</p>
+                    
+                    <div class="answer-box">
+                        <h5>實驗設計範例</h5>
+                        <p><strong>探究問題：</strong>菓子瘤蛾幼蟲頭殼塔的顏色漸層，是否具有警告或偽裝天敵的功能？</p>
+                        
+                        <p><strong>研究假說：</strong>頭殼塔由淺至深的顏色漸層，能更有效地迷惑視覺型捕食者（如鳥類），使其誤判攻擊點，進而提高毛蟲的存活率。</p>
+                        
+                        <p><strong>實驗組與對照組設計：</strong></p>
+                        <ul>
+                            <li><strong>實驗組：</strong>保留毛蟲天然的頭殼塔顏色漸層</li>
+                            <li><strong>對照組一：</strong>將毛蟲的頭殼塔全部塗成單一深色</li>
+                            <li><strong>對照組二：</strong>將毛蟲的頭殼塔全部塗成單一淺色</li>
+                        </ul>
+                        
+                        <p><strong>應變變因（測量項目）：</strong></p>
+                        <ul>
+                            <li>首次被攻擊所需時間</li>
+                            <li>攻擊成功率</li>
+                            <li>單位時間內存活率</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>結論：演化的智慧結晶</h2>
+                <p>無論是利用蛻皮外殼打造防禦堡壘的金花蟲幼蟲，還是頭頂舊頭殼迷惑敵人的菓子瘤蛾幼蟲，這些生物都展現了演化過程中令人驚嘆的智慧。牠們並非突變的怪胎，而是天生的武器製造大師，巧妙地利用了自己成長過程中必然產生的「廢棄物」，將其轉化為賴以生存的利器。</p>
+                
+                <div class="highlight">
+                    <strong>這些奇特的「多頭」生物給我們的啟示：</strong><br>
+                    • 自然界的無限創意和演化智慧<br>
+                    • 科學探究是揭開生命奧秘的唯一途徑<br>
+                    • 個體生存不只靠自身能力，也與群體環境密切相關<br>
+                    • 「廢棄物」也能成為精巧的生存工具<br>
+                    • 頻率依賴型天擇維持生物多樣性的重要性
+                </div>
+            </section>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 生物科學數位學習平台 | 基於 Takeshi 小剛【生物放大鏡】影片內容製作</p>
+            <p>適合教師教學使用 | 學生自主學習 | 科學探究教育</p>
+        </div>
+    </div>
+    
+    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+    
+    <script>
+        // 平滑滾動到頂部
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 導航功能
+        document.querySelectorAll('.nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // 滾動時顯示/隱藏回到頂部按鈕
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollButton.style.display = 'block';
+            } else {
+                scrollButton.style.display = 'none';
+            }
+        });
+        
+        // 表格行高亮
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.zIndex = '10';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.zIndex = '1';
+            });
+        });
+        
+        // 初始化隱藏回到頂部按鈕
+        document.querySelector('.scroll-to-top').style.display = 'none';
+        
+        // 添加加載動畫效果
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.section').forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(20px)';
+                    section.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
