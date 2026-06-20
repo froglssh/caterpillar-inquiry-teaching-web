@@ -1,0 +1,10 @@
+# Ignore all files by default
+*
+
+# Whitelist directories recursively so we can scan them
+!*/
+
+# Whitelist HTML, PNG files and gitignore
+!*.html
+!*.png
+!.gitignore
